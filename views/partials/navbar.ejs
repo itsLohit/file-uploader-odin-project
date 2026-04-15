@@ -1,0 +1,15 @@
+<nav class="navbar">
+  <a href="/" class="nav-brand">📁 MyDrive</a>
+  <div class="nav-links">
+    <% if (user) { %>
+      <span class="nav-user">Hi, <strong><%= user.username %></strong></span>
+      <a href="/folders/new" class="btn btn-sm">+ Folder</a>
+      <form method="POST" action="/log-out" style="display:inline">
+        <button class="btn btn-ghost btn-sm">Log Out</button>
+      </form>
+    <% } else { %>
+      <a href="/log-in" class="btn btn-sm">Log In</a>
+      <a href="/sign-up" class="btn btn-primary btn-sm">Sign Up</a>
+    <% } %>
+  </div>
+</nav>

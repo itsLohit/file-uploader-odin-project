@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title><%= title %> — MyDrive</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <%- include('partials/navbar') %>
+  <main class="container narrow">
+    <% if (success.length) { %><div class="alert alert-success"><%= success %></div><% } %>
+    <a href="<%= file.folderId ? `/folders/${file.folderId}` : '/' %>" class="breadcrumb">← Back</a>
+
+    <div class="file-detail-card">
+      <div class="file-detail-icon">📄</div>
+      <h1><%= file.name %></h1>
+      <table class="detail-table">
+        <tr><td>Size</td><td><%= sizeFormatted %></td></tr>
+        <tr><td>Type</td><td><%= file.mimeType || 'Unknown' %></td></tr>
+        <tr><td>Uploaded</td><td><%= file.createdAt.toLocaleString() %></td></tr>
+      </table>
+
+      <div class="file-actions">
+        <a href="<%= file.url %>" target="_blank" class="btn btn-primary" download>⬇ Download</a>
+        <form method="POST" action="/files/<%= file.id %>/delete"
+              onsubmit="return confirm('Permanently delete this file?')">
+          <button class="btn btn-danger">🗑 Delete</button>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

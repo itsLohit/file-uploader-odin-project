@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title><%= title %> — MyDrive</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <%- include('partials/navbar') %>
+  <main class="container narrow">
+    <div class="auth-card">
+      <h1><%= title %></h1>
+      <% if (errors.length > 0) { %>
+        <ul class="alert alert-error"><% errors.forEach(e => { %><li><%= e.msg %></li><% }); %></ul>
+      <% } %>
+      <form method="POST" action="<%= folder ? `/folders/${folder.id}/edit` : '/folders' %>" class="form">
+        <div class="form-group">
+          <label for="name">Folder Name</label>
+          <input type="text" id="name" name="name" value="<%= folder?.name || '' %>" required autofocus>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <%= folder ? 'Rename Folder' : 'Create Folder' %>
+        </button>
+        <a href="<%= folder ? `/folders/${folder.id}` : '/' %>" class="btn btn-ghost btn-full">Cancel</a>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

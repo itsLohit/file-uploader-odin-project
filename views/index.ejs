@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> — MyDrive</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  <main class="container">
+    <% if (success.length) { %><div class="alert alert-success"><%= success %></div><% } %>
+    <% if (error.length) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+    <div class="page-header">
+      <h1>My Drive</h1>
+      <label class="btn btn-primary upload-btn" for="rootUpload">⬆ Upload File</label>
+    </div>
+
+    <!-- Root upload form -->
+    <form method="POST" action="/files/upload" enctype="multipart/form-data" id="rootUploadForm">
+      <input type="hidden" name="folderId" value="">
+      <input type="file" id="rootUpload" name="file" hidden
+             onchange="document.getElementById('rootUploadForm').submit()">
+    </form>
+
+    <!-- Folders section -->
+    <section>
+      <h2 class="section-title">Folders</h2>
+      <% if (folders.length === 0) { %>
+        <p class="empty-msg">No folders yet. <a href="/folders/new">Create one!</a></p>
+      <% } else { %>
+        <div class="grid">
+          <% folders.forEach(folder => { %>
+            <a href="/folders/<%= folder.id %>" class="card card-folder">
+              <span class="folder-icon">📂</span>
+              <span class="folder-name"><%= folder.name %></span>
+            </a>
+          <% }); %>
+        </div>
+      <% } %>
+    </section>
+
+    <!-- Root files section -->
+    <section>
+      <h2 class="section-title">Files</h2>
+      <% if (rootFiles.length === 0) { %>
+        <p class="empty-msg">No files at root level.</p>
+      <% } else { %>
+        <div class="file-list">
+          <% rootFiles.forEach(file => { %>
+            <a href="/files/<%= file.id %>" class="file-row">
+              <span class="file-icon">📄</span>
+              <span class="file-name"><%= file.name %></span>
+              <span class="file-date"><%= file.createdAt.toLocaleDateString() %></span>
+            </a>
+          <% }); %>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

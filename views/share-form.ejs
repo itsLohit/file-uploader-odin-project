@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Share Folder — MyDrive</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <%- include('partials/navbar') %>
+  <main class="container narrow">
+    <a href="/folders/<%= folder.id %>" class="breadcrumb">← Back to folder</a>
+    <div class="auth-card">
+      <h1>🔗 Share "<%= folder.name %>"</h1>
+      <% if (!shareUrl) { %>
+        <form method="POST" action="/folders/<%= folder.id %>/share" class="form">
+          <div class="form-group">
+            <label for="days">Link expires in (days)</label>
+            <input type="number" id="days" name="days" value="7" min="1" max="30" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Generate Share Link</button>
+        </form>
+      <% } else { %>
+        <p>Share this link — it works for anyone, no login needed:</p>
+        <div class="share-link-box">
+          <input type="text" value="<%= shareUrl %>" readonly id="shareInput">
+          <button onclick="navigator.clipboard.writeText('<%= shareUrl %>');this.textContent='✅ Copied!'"
+                  class="btn btn-primary">Copy</button>
+        </div>
+        <a href="/folders/<%= folder.id %>/share" class="btn btn-ghost btn-full">Generate Another</a>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>
